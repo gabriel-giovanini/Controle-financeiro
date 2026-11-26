@@ -1,0 +1,11 @@
+# dependências e build (recriados com npm install / npm run build)
+node_modules/
+dist/
+
+# arquivos locais
+.claude/settings.local.json
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

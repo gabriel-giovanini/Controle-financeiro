@@ -1,0 +1,94 @@
+/* =========================================================================
+   AURUM — TOKENS DE DESIGN (fonte única da verdade)
+   Cor da marca: ouro champanhe (#d8b878). Escala 50–950 mantendo o tom.
+   Proporção: ~70% neutros · 20% superfícies/texto · 10% marca.
+   ========================================================================= */
+:root {
+  /* Marca — valores RGB para permitir opacidade (Tailwind: bg-brand-400/20) */
+  --brand-50-rgb: 251 247 238;
+  --brand-100-rgb: 245 236 216;
+  --brand-200-rgb: 236 219 182;
+  --brand-300-rgb: 225 198 143;
+  --brand-400-rgb: 216 184 120;
+  --brand-500-rgb: 199 163 94;
+  --brand-600-rgb: 168 133 70;
+  --brand-700-rgb: 133 104 55;
+  --brand-800-rgb: 98 77 42;
+  --brand-900-rgb: 64 51 30;
+  --brand-950-rgb: 36 29 18;
+
+  --brand-50: rgb(var(--brand-50-rgb));
+  --brand-100: rgb(var(--brand-100-rgb));
+  --brand-200: rgb(var(--brand-200-rgb));
+  --brand-300: rgb(var(--brand-300-rgb));
+  --brand-400: rgb(var(--brand-400-rgb));
+  --brand-500: rgb(var(--brand-500-rgb));
+  --brand-600: rgb(var(--brand-600-rgb));
+  --brand-700: rgb(var(--brand-700-rgb));
+  --brand-800: rgb(var(--brand-800-rgb));
+  --brand-900: rgb(var(--brand-900-rgb));
+  --brand-950: rgb(var(--brand-950-rgb));
+
+  /* Neutros — quase preto aquecido na direção do ouro, nunca #000 */
+  --bg: #100d09;
+  --bg-deep: #0b0906;
+  --surface: rgba(255, 248, 236, 0.035);
+  --surface-2: rgba(255, 248, 236, 0.06);
+  --surface-3: rgba(255, 248, 236, 0.09);
+  --border: rgba(255, 248, 236, 0.08);
+  --border-strong: rgba(255, 248, 236, 0.14);
+  --hairline: rgba(255, 248, 236, 0.06);
+
+  /* Texto — branco quente com opacidades.
+     Obs.: 40% não passa AA (3.7:1) neste fundo; o rótulo sutil usa 50% (5.2:1). */
+  --white-rgb: 251 247 238;
+  --text: rgb(var(--white-rgb) / 1);          /* títulos            */
+  --text-body: rgb(var(--white-rgb) / 0.85);  /* corpo              */
+  --text-muted: rgb(var(--white-rgb) / 0.62); /* secundário (6.6:1) */
+  --text-subtle: rgb(var(--white-rgb) / 0.5); /* rótulo sutil       */
+
+  /* Estados */
+  --success: #86c9a0;
+  --success-rgb: 134 201 160;
+  --warning: #e2b25c;
+  --danger: #ec8f84;
+  --danger-rgb: 236 143 132;
+
+  /* Categorias (dados) — tons terrosos que convivem com o ouro */
+  --cat-1: #d8b878; /* ouro         */
+  --cat-2: #8fb8a0; /* sálvia       */
+  --cat-3: #c98f6b; /* argila       */
+  --cat-4: #8fa6c9; /* ardósia      */
+  --cat-5: #b99ac2; /* malva        */
+  --cat-6: #c9c08f; /* oliva claro  */
+  --cat-7: #7fb5b5; /* petróleo     */
+  --cat-8: #a39b8f; /* pedra        */
+  --cat-9: #d98f9b; /* rosé         */
+  --cat-10: #9cc98f; /* folha       */
+
+  /* Espaçamento (base 4) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-20: 80px; --s-24: 96px; --s-32: 128px;
+
+  /* Raios */
+  --r-field: 14px;
+  --r-card: 24px;
+  --r-hero: 28px;
+  --r-pill: 999px;
+
+  /* Sombras — só em elementos flutuantes */
+  --shadow-float: 0 14px 30px -10px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 40px 80px -24px rgba(0, 0, 0, 0.6);
+
+  /* Movimento (espelhado em src/lib/motion.js) */
+  --t-instant: 160ms;
+  --t-quick: 340ms;
+  --t-enter: 800ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-overshoot: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  /* Tipografia */
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
