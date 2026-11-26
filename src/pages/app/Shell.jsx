@@ -130,7 +130,6 @@ export default function Shell({ route }) {
             {active && <motion.span layoutId="nav-pill" transition={springSoft} className="absolute inset-0 rounded-full bg-brand-100 shadow-[0_8px_20px_-8px_rgba(0,0,0,.5)]" />}
             <Icon name={n.icon} size={18} className="relative" />
             <span className="relative flex-1">{n.label}</span>
-            <kbd className={`relative hidden lg:inline text-[11px] font-sans ${active ? 'text-[#1a140b]/55' : 'text-subtle'}`}>{n.key}</kbd>
           </a>
         )
       })}
