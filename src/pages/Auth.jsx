@@ -163,7 +163,7 @@ export default function AuthPage({ mode, route }) {
       </div>
 
       {/* Visual */}
-      <aside className="hidden lg:flex relative overflow-hidden m-3 rounded-hero items-center justify-center" style={{ background: 'radial-gradient(90% 70% at 60% 40%, rgb(var(--brand-700-rgb) / .55) 0%, rgb(var(--brand-900-rgb) / .5) 45%, rgb(var(--brand-950-rgb) / .3) 100%)' }} aria-hidden="true">
+      <aside className="hidden lg:flex relative overflow-hidden m-3 rounded-hero items-center justify-center" style={{ background: 'rgba(255,248,236,.035)', border: '1px solid var(--border)' }} aria-hidden="true">
         <span className="outline-word absolute -bottom-10 -left-6 text-[16vw]">R$</span>
         <AuthVisual />
       </aside>

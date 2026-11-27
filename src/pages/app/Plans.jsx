@@ -36,7 +36,7 @@ export default function Plans() {
           const current = p.id === user.plan
           const price = period === 'mensal' ? p.monthly : yearlyPrice(p.monthly) / 12
           return (
-            <motion.div key={p.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06, duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className={`relative p-7 flex flex-col rounded-hero border ${current ? '' : 'bg-surface border-line'}`} style={current ? { borderColor: 'rgba(216,184,120,.4)', background: 'radial-gradient(120% 80% at 50% 0%, rgba(216,184,120,.16), rgba(216,184,120,.03) 60%, rgba(255,248,236,.02))' } : undefined}>
+            <motion.div key={p.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06, duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className={`relative p-7 flex flex-col rounded-hero border ${current ? '' : 'bg-surface border-line'}`} style={current ? { borderColor: 'rgba(216,184,120,.4)', background: 'rgb(var(--brand-400-rgb) / .06)' } : undefined}>
               {current && <motion.span layoutId="current-plan" transition={springSoft} className="absolute inset-0 rounded-hero ring-1 ring-brand-400/40 pointer-events-none" />}
               <div className="flex items-baseline justify-between mb-4">
                 <h2 className="t-card text-[22px]">{p.name}</h2>

@@ -116,7 +116,7 @@ function Dropzone({ onFile, compact }) {
       onDrop={onDrop}
       className={`relative cursor-pointer rounded-hero border border-dashed transition-colors duration-200 ${compact ? 'p-8' : 'p-10 sm:p-16'} flex flex-col items-center text-center ${over ? 'border-brand-300 bg-[rgb(var(--brand-400-rgb)/.08)]' : 'border-[var(--border-strong)] hover:border-[rgba(255,248,236,.28)] hover:bg-surface'}`}
     >
-      <motion.div animate={over ? { y: -8, scale: 1.08 } : { y: 0, scale: 1 }} transition={spring} className="h-16 w-16 rounded-full grid place-items-center mb-6 text-[#1a140b]" style={{ background: 'radial-gradient(circle at 35% 30%, var(--brand-200), var(--brand-500))' }}>
+      <motion.div animate={over ? { y: -8, scale: 1.08 } : { y: 0, scale: 1 }} transition={spring} className="h-16 w-16 rounded-full grid place-items-center mb-6 text-[#1a140b]" style={{ background: 'var(--brand-300)' }}>
         <Icon name="upload" size={24} stroke={2.2} />
       </motion.div>
       <p className="t-card text-[20px] mb-2">{over ? 'Pode soltar' : 'Arraste o extrato aqui'}</p>

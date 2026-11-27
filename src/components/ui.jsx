@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useReducedMotion } from 'framer-motion'
 import { spring, springSoft, springPop } from '../lib/motion'
 
@@ -123,11 +123,9 @@ export function Field({ label, error, hint, right, id, as = 'input', children, .
 export function CountUp({ value, format = (v) => Math.round(v).toLocaleString('pt-BR'), duration = 1.1, className = '' }) {
   const ref = useRef(null)
   const prev = useRef(0)
-  const reduce = useReducedMotion()
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (reduce) { el.textContent = format(value); prev.current = value; return }
     const ctl = animate(prev.current, value, {
       duration,
       ease: [0.33, 1, 0.68, 1],
@@ -363,7 +361,6 @@ export function Reveal({ children, delay = 0, y = 32, className = '', as = 'div'
 // Título em duas linhas que sobem da máscara
 export function MaskTitle({ lines, className = 't-hero', as = 'h1', delay = 0, animateOnView = false }) {
   const H = as
-  const reduce = useReducedMotion()
   const props = animateOnView ? { whileInView: 'show', viewport: { once: true, margin: '-40px' } } : { animate: 'show' }
   return (
     <H className={className}>
@@ -371,7 +368,7 @@ export function MaskTitle({ lines, className = 't-hero', as = 'h1', delay = 0, a
         <span key={i} className="mask">
           <motion.span
             className={`block ${i === lines.length - 1 && lines.length > 1 ? 'dim' : ''}`}
-            initial={reduce ? false : 'hidden'}
+            initial="hidden"
             {...props}
             variants={{ hidden: { y: '110%' }, show: { y: '0%', transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: delay + i * 0.09 } } }}
           >
@@ -393,4 +390,64 @@ export function useBusy(timeout = 10000) {
     try { return await fn() } finally { clearTimeout(t); setBusy(false) }
   }, [busy, timeout])
   return [busy, run]
+}
+
+// ---------------------------------------------------------------- Entrada automática dos blocos
+// Todo painel (.panel) e todo elemento com data-reveal entra subindo 24px com fade, em
+// sequência (60ms). O que já está na tela anima na hora; o resto anima quando aparece ao rolar.
+// Vale também para o que chega depois (dados carregados, troca de página). Usa Web Animations
+// só em transform/opacity e ignora elementos animados pelo Framer (transform/opacity inline)
+// e os que estão dentro de janelas.
+const REVEAL_EASE = 'cubic-bezier(.16,1,.3,1)'
+const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight - 24 && r.width > 0 }
+export function useAutoReveal(ref) {
+  useLayoutEffect(() => {
+    const root = ref.current
+    if (!root || typeof IntersectionObserver === 'undefined' || !root.animate) return
+    const seen = new WeakSet()
+    const hiddenByUs = new Set()
+    const reveal = (els) => {
+      els.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left)
+        .forEach((el, i) => {
+          hiddenByUs.delete(el)
+          el.style.opacity = ''
+          const anim = el.animate(
+            [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 760, delay: Math.min(i, 8) * 60, easing: REVEAL_EASE, fill: 'backwards' },
+          )
+          anim.onfinish = () => anim.cancel()
+        })
+    }
+    const io = new IntersectionObserver((entries) => {
+      const els = entries.filter((e) => e.isIntersecting).map((e) => e.target)
+      els.forEach((el) => io.unobserve(el))
+      if (els.length) reveal(els)
+    }, { rootMargin: '0px 0px -24px 0px' })
+    const scan = () => {
+      const now = []
+      root.querySelectorAll('.panel, [data-reveal]').forEach((el) => {
+        if (seen.has(el)) return
+        seen.add(el)
+        if (el.closest('[role=dialog]') || el.style.transform || (el.style.opacity && !hiddenByUs.has(el))) return
+        if (inView(el)) now.push(el)
+        else { el.style.opacity = '0'; hiddenByUs.add(el); io.observe(el) }
+      })
+      if (now.length) reveal(now)
+    }
+    scan()
+    // só reage quando entram elementos novos (não a cada número que muda)
+    let queued = false
+    const mo = new MutationObserver((recs) => {
+      if (queued || !recs.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1))) return
+      queued = true
+      queueMicrotask(() => { queued = false; scan() })
+    })
+    mo.observe(root, { childList: true, subtree: true })
+    // rede de segurança: nada fica invisível na tela por falha do observador
+    const safety = setInterval(() => { const stuck = [...hiddenByUs].filter((el) => el.isConnected && inView(el)); if (stuck.length) { stuck.forEach((el) => io.unobserve(el)); reveal(stuck) } }, 800)
+    return () => {
+      mo.disconnect(); io.disconnect(); clearInterval(safety)
+      hiddenByUs.forEach((el) => { el.style.opacity = '' })
+    }
+  }, [ref])
 }

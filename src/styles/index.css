@@ -138,9 +138,8 @@
 .float-loop { animation: float 4.2s ease-in-out infinite; }
 .float-shadow { animation: floatShadow 4.2s ease-in-out infinite; }
 
-/* Fundo: brilho radial da marca + granulado */
+/* Fundo: só um granulado sutil (sem brilho) */
 .atmosphere { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-.atmosphere::before { content: ''; position: absolute; width: 900px; height: 900px; right: -260px; top: -340px; background: radial-gradient(circle, rgb(var(--brand-300-rgb)) 0%, rgb(var(--brand-600-rgb)) 38%, rgb(var(--brand-900-rgb) / 0) 70%); opacity: .14; filter: blur(60px); }
 .atmosphere::after { content: ''; position: absolute; inset: 0; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -148,3 +147,11 @@
   .skeleton::after { animation-duration: 3s; }
   * { scroll-behavior: auto !important; }
 }
+
+/* Faixa de texto que desliza (marquee). Animação contínua só no trilho; a inclinação fica no
+   wrapper. Com "reduzir movimento" fica bem mais lenta; para ao passar o mouse. */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee var(--marquee-dur, 46s) linear infinite; }
+.marquee-track.rev { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation-duration: 110s; } }

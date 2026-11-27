@@ -56,7 +56,7 @@ export default function Assistant() {
           <AnimatePresence initial={false}>
             {msgs.map((m) => (
               <motion.div key={m.id} initial={{ opacity: 0, y: 16, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1, transition: spring }} className={`flex ${m.from === 'me' ? 'justify-end' : 'justify-start'}`}>
-                {m.from === 'bot' && <span className="h-8 w-8 rounded-full grid place-items-center mr-3 mt-1 shrink-0 text-[#1a140b] font-display font-extrabold text-[12px]" style={{ background: 'radial-gradient(circle at 35% 30%, var(--brand-200), var(--brand-500))' }}>A</span>}
+                {m.from === 'bot' && <span className="h-8 w-8 rounded-full grid place-items-center mr-3 mt-1 shrink-0 text-[#1a140b] font-display font-extrabold text-[12px]" style={{ background: 'var(--brand-300)' }}>A</span>}
                 <div className={`max-w-[85%] sm:max-w-[70%] rounded-[20px] px-5 py-3.5 text-[15px] leading-relaxed whitespace-pre-line ${m.from === 'me' ? 'bg-brand-100 text-[#1a140b] rounded-br-md' : `bg-surface-2 border border-line rounded-tl-md ${m.error ? 'text-danger' : 'text-[var(--text-body)]'}`}`}>
                   {m.text}
                 </div>

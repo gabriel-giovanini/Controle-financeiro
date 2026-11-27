@@ -8,7 +8,7 @@ import { PERIODS, byCategory, byMonth, filterPeriod, recurring, summary, tips, t
 import { catOf } from '../../lib/categorize'
 import { dateShort, money, money0, pct, plural } from '../../lib/format'
 import * as repo from '../../lib/repo'
-import { Button, CountUp, Icon, Segmented, Skeleton } from '../../components/ui'
+import { Button, CountUp, Icon, MaskTitle, Segmented, Skeleton } from '../../components/ui'
 import { Donut, FlowBars } from '../../components/charts'
 import { TxDetail } from './TxDetail'
 
@@ -23,7 +23,7 @@ export function EmptyArt() {
         <div className="absolute left-6 right-6 top-2 bottom-8 rounded-2xl" style={{ background: 'linear-gradient(170deg,#fbf6ea,#efe4cc)', boxShadow: '0 30px 60px -30px rgba(0,0,0,.7)' }}>
           {[0.8, 0.6, 0.72, 0.5].map((w, i) => <span key={i} className="absolute h-[6px] rounded-full bg-[#d6c8aa]" style={{ left: 18, top: 20 + i * 18, width: `${w * 80}%` }} />)}
         </div>
-        <div className="absolute right-2 bottom-4 h-12 w-12 rounded-full grid place-items-center text-[#1a140b]" style={{ background: 'radial-gradient(circle at 35% 30%, var(--brand-200), var(--brand-500))', boxShadow: 'var(--shadow-float)' }}><Icon name="upload" size={20} stroke={2.2} /></div>
+        <div className="absolute right-2 bottom-4 h-12 w-12 rounded-full grid place-items-center text-[#1a140b]" style={{ background: 'var(--brand-300)', boxShadow: 'var(--shadow-float)' }}><Icon name="upload" size={20} stroke={2.2} /></div>
       </div>
       <div className="float-shadow absolute bottom-0 left-1/2 -translate-x-1/2 w-[140px] h-4 rounded-[50%]" style={{ background: 'radial-gradient(closest-side, rgba(0,0,0,.55), transparent)' }} />
     </div>
@@ -84,8 +84,8 @@ export default function Overview() {
   const header = (
     <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-12">
       <div>
-        <p className="kicker mb-4">Visão geral · {txs.length ? periodLabel : 'Início'}</p>
-        <h1 className="t-page !text-[clamp(28px,3.2vw,40px)]"><span className="block">{lines[0]}</span><span className="block dim">{lines[1]}</span></h1>
+        <p className="kicker mb-4" data-reveal>Visão geral · {txs.length ? periodLabel : 'Início'}</p>
+        <MaskTitle key={period + (txs.length ? 1 : 0)} as="h1" className="t-page !text-[clamp(28px,3.2vw,40px)]" lines={lines} />
       </div>
       {!!txs.length && <div className="self-start xl:self-auto"><Segmented label="Período" value={period} onChange={changePeriod} options={PERIODS} /></div>}
     </div>

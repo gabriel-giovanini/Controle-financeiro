@@ -169,10 +169,9 @@ const PLAY_S = 9
 const PLAY_DELAY_S = 1.1
 
 function Hero() {
-  const reduce = useReducedMotion()
-  const p = useMotionValue(reduce ? 1 : 0)
-  const [phase, setPhase] = useState(reduce ? 2 : 0)
-  const [done, setDone] = useState(Boolean(reduce))
+  const p = useMotionValue(0)
+  const [phase, setPhase] = useState(0)
+  const [done, setDone] = useState(false)
   useMotionValueEvent(p, 'change', (v) => setPhase(v < 0.1 ? 0 : v < 0.4 ? 1 : 2))
   const ctrl = useRef(null)
   const play = (delay = 0) => {
@@ -182,7 +181,7 @@ function Hero() {
     ctrl.current = animate(p, 1, { duration: PLAY_S, ease: 'linear', delay, onComplete: () => setDone(true) })
   }
   useEffect(() => {
-    if (!reduce) play(PLAY_DELAY_S)
+    play(PLAY_DELAY_S)
     return () => ctrl.current?.stop()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -227,7 +226,7 @@ function Hero() {
               </div>
             </motion.div>
             <AnimatePresence>
-              {done && !reduce && (
+              {done && (
                 <motion.div className="absolute bottom-0 right-0" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
                   <Button variant="ghost" size="sm" icon="undo" onClick={() => play()}>Ver de novo</Button>
                 </motion.div>
@@ -293,6 +292,40 @@ function CategoryDemo() {
         <span>Todas as compras nesta loja pertencem a <b className="text-ink">{cat(picked).name}</b></span>
       </button>
     </div>
+  )
+}
+
+// =========================================================================
+// Faixas de texto deslizando entre o herói e o "como funciona"
+// =========================================================================
+function MarqueeRow({ items, reverse, light }) {
+  const row = (k) => (
+    <div key={k} className="flex items-center shrink-0" aria-hidden={k === 1 || undefined}>
+      {items.map((t) => (
+        <span key={t} className="flex items-center">
+          <span className="px-6 sm:px-8 font-display font-bold uppercase tracking-[0.18em] text-[13px] sm:text-[15px] whitespace-nowrap">{t}</span>
+          <span className={light ? 'text-[#1a140b]/50' : 'text-brand-400'} aria-hidden="true">✦</span>
+        </span>
+      ))}
+    </div>
+  )
+  return (
+    <div className={`marquee overflow-hidden py-4 sm:py-5 ${light ? 'bg-brand-200 text-[#1a140b]' : 'bg-[var(--bg)] text-[var(--text-body)] border-y border-line'}`}>
+      <div className={`marquee-track ${reverse ? 'rev' : ''}`}>{row(0)}{row(1)}</div>
+    </div>
+  )
+}
+
+function Marquee() {
+  return (
+    <section className="relative overflow-hidden py-16 sm:py-20" aria-label="O que o Aurum faz">
+      <div className="relative -mx-[6%] -rotate-2">
+        <MarqueeRow light items={['Extrato que vira gráfico', 'Categorias sozinhas', 'Mês a mês', 'Orçamento por categoria', 'Lugares', 'Planilha editável']} />
+      </div>
+      <div className="relative -mx-[6%] rotate-1 mt-6">
+        <MarqueeRow reverse items={['CSV e OFX', 'Qualquer banco', 'Dados no seu navegador', 'Grátis na fase de teste', 'Desfazer em tudo', 'Modo discreto']} />
+      </div>
+    </section>
   )
 }
 
@@ -435,7 +468,7 @@ function Pricing() {
           const price = period === 'mensal' ? p.monthly : yearlyPrice(p.monthly) / 12
           return (
             <Reveal key={p.id} delay={i * 0.06}>
-              <motion.div whileHover={{ y: -6 }} transition={springSoft} className={`relative h-full p-7 sm:p-8 flex flex-col ${p.featured ? 'rounded-hero border' : 'panel'}`} style={p.featured ? { borderColor: 'rgba(216,184,120,.35)', background: 'radial-gradient(120% 80% at 50% 0%, rgba(216,184,120,.16), rgba(216,184,120,.03) 60%, rgba(255,248,236,.02))' } : undefined}>
+              <motion.div whileHover={{ y: -6 }} transition={springSoft} className={`relative h-full p-7 sm:p-8 flex flex-col ${p.featured ? 'rounded-hero border' : 'panel'}`} style={p.featured ? { borderColor: 'rgba(216,184,120,.35)', background: 'rgb(var(--brand-400-rgb) / .06)' } : undefined}>
                 <div className="flex items-baseline justify-between mb-6">
                   <h3 className="t-card text-[22px]">{p.name}</h3>
                   {p.featured && <span className="kicker !text-[10px]">Mais escolhido</span>}
@@ -480,6 +513,7 @@ export default function Landing() {
       <Nav />
       <main>
         <Hero />
+        <Marquee />
         <Steps />
         <Features />
         <Pricing />

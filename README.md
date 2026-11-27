@@ -62,7 +62,7 @@ A interface só fala com estes arquivos — troque o miolo deles e mantenha as m
 
 ## Conta de teste local
 
-Criada durante os testes neste navegador: `ana@exemplo.test` / `Demo-Aurum-2026` (só existe no IndexedDB do navegador interno usado no teste).
+Criadas durante os testes no navegador interno (só existem no IndexedDB dele): `ana@exemplo.test` / `Demo-Aurum-2026` (porta 5174) e `teste@exemplo.test` / `Teste-Aurum-2026` (porta 5173).
 
 ## Lojas e categoria fixa
 

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { navigate, useSession } from '../../App'
 import * as repo from '../../lib/repo'
 import { planOf } from '../../lib/plans'
-import { Button, Icon, IconButton, Logo, Modal, useToast } from '../../components/ui'
+import { Button, Icon, IconButton, Logo, MaskTitle, Modal, useAutoReveal, useToast } from '../../components/ui'
 import { springSoft } from '../../lib/motion'
 import { looksLikeDate } from '../../lib/categorize'
 import { ACCEPTED } from '../../lib/parser'
@@ -95,6 +95,8 @@ export default function Shell({ route }) {
   const { user, signOut, memoryMode } = useSession()
   const [drawer, setDrawer] = useState(false)
   const [help, setHelp] = useState(false)
+  const mainRef = useRef(null)
+  useAutoReveal(mainRef)
   // modo discreto: esconde os valores (preferência deste navegador)
   const [discreet, setDiscreet] = useState(() => { let v = false; try { v = localStorage.getItem('aurum.discreto') === '1' } catch { /* sem storage */ } setMoneyHidden(v); return v })
   const toggleDiscreet = () => setDiscreet((v) => { const n = !v; setMoneyHidden(n); try { localStorage.setItem('aurum.discreto', n ? '1' : '0') } catch { /* ok */ } return n })
@@ -139,7 +141,7 @@ export default function Shell({ route }) {
   const userCard = (
     <div className="mt-auto pt-6 border-t hairline">
       <div className="flex items-center gap-3 px-2">
-        <div className="h-10 w-10 rounded-full grid place-items-center font-display font-extrabold text-[14px] text-[#1a140b]" style={{ background: 'radial-gradient(circle at 30% 30%, var(--brand-200), var(--brand-500))' }}>{user.name.slice(0, 1).toUpperCase()}</div>
+        <div className="h-10 w-10 rounded-full grid place-items-center font-display font-extrabold text-[14px] text-[#1a140b]" style={{ background: 'var(--brand-300)' }}>{user.name.slice(0, 1).toUpperCase()}</div>
         <div className="flex-1 min-w-0">
           <p className="text-sm font-semibold text-ink truncate">{user.name}</p>
           <p className="text-[12px] text-subtle truncate">Plano {planOf(user.plan).name}</p>
@@ -199,7 +201,7 @@ export default function Shell({ route }) {
           )}
         </AnimatePresence>
 
-        <main className="min-w-0">
+        <main ref={mainRef} className="min-w-0">
           {memoryMode && (
             <p className="gutter lg:!px-12 pt-5 text-[13px] text-warning max-w-content">Este navegador está bloqueando o armazenamento. Tudo funciona, mas os dados somem ao fechar a aba — exporte um backup em Conta.</p>
           )}
@@ -228,12 +230,10 @@ export function PageHeader({ kicker, lines, children }) {
   return (
     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
       <div>
-        <p className="kicker mb-4">{kicker}</p>
-        <h1 className="t-page">
-          {lines.map((l, i) => <span key={i} className={`block ${i > 0 ? 'dim' : ''}`}>{l}</span>)}
-        </h1>
+        <p className="kicker mb-4" data-reveal>{kicker}</p>
+        <MaskTitle as="h1" className="t-page" lines={lines} />
       </div>
-      {children && <div className="flex flex-wrap items-center gap-3">{children}</div>}
+      {children && <div className="flex flex-wrap items-center gap-3" data-reveal>{children}</div>}
     </div>
   )
 }
