@@ -269,11 +269,21 @@ export default function Months({ route }) {
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-8">
         <div className="min-w-0">
           <p className="kicker mb-4">Mês a mês · {monthLabel(current, true)}</p>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.h1 key={current} className="t-page !text-[clamp(28px,3.2vw,40px)]" initial={{ opacity: 0, x: 24 * dir }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 * dir }} transition={{ duration: 0.35, ease: EASE }}>
-              <span className="block">{title[0]}</span><span className="block dim">{title[1]}</span>
-            </motion.h1>
-          </AnimatePresence>
+          {/* troca de mês: cada linha sai por cima da máscara e a nova sobe por baixo */}
+          <h1 className="t-page !text-[clamp(28px,3.2vw,40px)]">
+            {title.map((l, i) => (
+              <span key={i} className="mask relative">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span key={current} className={`block ${i ? 'dim' : ''}`}
+                    initial={{ y: '110%' }}
+                    animate={{ y: '0%', transition: { duration: 0.62, ease: EASE, delay: 0.1 + i * 0.07 } }}
+                    exit={{ y: '-110%', transition: { duration: 0.3, ease: [0.7, 0, 0.84, 0], delay: i * 0.04 } }}>
+                    {l}
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+            ))}
+          </h1>
         </div>
         <div className="flex items-center gap-2 self-start xl:self-auto">
           <IconButton icon="chevron" label="Mês anterior" className="rotate-180" disabled={idx <= 0} onClick={() => step(-1)} />
@@ -284,7 +294,10 @@ export default function Months({ route }) {
       <div className="mb-8"><MonthStrip months={months} txs={txs} current={current} onPick={go} /></div>
 
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={current} initial={{ opacity: 0, x: 32 * dir }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -32 * dir }} transition={{ duration: 0.4, ease: EASE }}>
+        <motion.div key={current}
+          initial={{ opacity: 0, x: 56 * dir }}
+          animate={{ opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } }}
+          exit={{ opacity: 0, x: -56 * dir, transition: { duration: 0.28, ease: [0.7, 0, 0.84, 0] } }}>
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
             <div className="xl:col-span-5 grid gap-5 content-start min-w-0">
               <section className="panel p-6 sm:p-8" aria-label="Totais do mês">
